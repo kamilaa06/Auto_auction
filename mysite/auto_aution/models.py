@@ -7,7 +7,7 @@ from django.core.validators import MinValueValidator,MaxValueValidator
 class UserProfile(AbstractUser):
     username = models.CharField(max_length=32, unique=True)
     phone_number = PhoneNumberField(null=True, blank=True)
-    profile_image = models.ImageField(upload_to='profiles/')
+    profile_image = models.ImageField(upload_to='profiles/', null=True, blank=True)
     age = models.PositiveSmallIntegerField(validators=[
         MinValueValidator(18), MaxValueValidator(65)
     ], null=True, blank=True)
@@ -49,7 +49,7 @@ class Car(models.Model):
     seller = models.ForeignKey(UserProfile, on_delete=models.CASCADE, related_name='sellers')
 
     def __str__(self):
-        return f'{self.model}, {self.brand}'
+        return f"{self.brand.brand_name} {self.model.model_name} ({self.year})"
 
 
 class CarImages(models.Model):
@@ -57,7 +57,7 @@ class CarImages(models.Model):
     car_image = models.ImageField(upload_to='car_img/')
 
     def __str__(self):
-        return self.cars
+        return f'{self.cars}'
 
 
 class Aution(models.Model):
@@ -84,7 +84,7 @@ class Bid(models.Model):
     created_add = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.buyer
+        return f'{self.amount}'
 
 
 class Feedback(models.Model):
